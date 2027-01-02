@@ -1,0 +1,27 @@
+[package]
+name = "kaguya-native"
+version = "0.1.0"
+edition = "2024"
+description = "Clean-room native Rust port of the Kaguya engine format core"
+license = "AGPL-3.0-only"
+
+[lib]
+name = "kaguya_native"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kaguya-native"
+path = "src/main.rs"
+
+[dependencies]
+encoding_rs = "0.8"
+serde_json = "1"
+libloading = "0.8"
+lewton = "0.10"
+fontdue = "0.9"
+
+# Tests draw 1280x720 frames, too slow unoptimised. LTO and debug info are off to keep rebuilds short.
+[profile.test]
+opt-level = 1
+debug = false
+lto = "off"
